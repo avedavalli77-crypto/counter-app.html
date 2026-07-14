@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 2rem;
+      background: #f4f4f4;
+    }
+    #count {
+      font-size: 4rem;
+      margin: 1rem 0;
+    }
+    button {
+      font-size: 1.1rem;
+      padding: 0.75rem 1.25rem;
+      margin: 0.25rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    #decrease { background: #e74c3c; color: white; }
+    #reset { background: #95a5a6; color: white; }
+    #increase { background: #2ecc71; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Counter App</h1>
+  <div id="count">0</div>
+  <button id="decrease">Decrease</button>
+  <button id="reset">Reset</button>
+  <button id="increase">Increase</button>
+  <script>
+    const countEl = document.getElementById('count');
+    const decreaseBtn = document.getElementById('decrease');
+    const resetBtn = document.getElementById('reset');
+    const increaseBtn = document.getElementById('increase');
+
+    let count = 0;
+
+    function updateDisplay() {
+      countEl.textContent = count;
+      countEl.style.color = count > 0 ? 'green' : count < 0 ? 'red' : '#333';
+    }
+
+    decreaseBtn.addEventListener('click', () => {
+      count -= 1;
+      updateDisplay();
+    });
+
+    resetBtn.addEventListener('click', () => {
+      count = 0;
+      updateDisplay();
+    });
+
+    increaseBtn.addEventListener('click', () => {
+      count += 1;
+      updateDisplay();
+    });
+  </script>
+</body>
+</html>
